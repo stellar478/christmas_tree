@@ -1,0 +1,286 @@
+/* =========================================================
+   IMMERSIVE 3D ASCII CHRISTMAS TREE — STYLESHEET
+   Pure black cinematic stage & minimal translucent controls
+   ========================================================= */
+
+:root {
+  --bg-pure: #020305;
+  --panel-bg: rgba(10, 14, 18, 0.56);
+  --panel-border: rgba(255, 255, 255, 0.11);
+  --panel-hover: rgba(255, 255, 255, 0.14);
+  --text-primary: #eef6f0;
+  --text-muted: rgba(238, 246, 240, 0.68);
+  --accent-gold: #ffd85c;
+  --accent-green: #45e074;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', 'Consolas', 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-pure);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(
+    ellipse at 50% 54%,
+    rgba(10, 26, 16, 0.24) 0%,
+    rgba(3, 6, 9, 0.94) 55%,
+    #010203 100%
+  );
+  overflow: hidden;
+}
+
+#ascii-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+/* =========================================================
+   CINEMATIC GREETING OVERLAY ("MERRY CHRISTMAS!")
+   ========================================================= */
+
+#greeting-overlay {
+  position: absolute;
+  top: clamp(18px, 4.2vh, 42px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(1rem, 2.4vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--accent-gold);
+  text-shadow:
+    0 0 8px rgba(255, 216, 92, 0.72),
+    0 0 22px rgba(255, 175, 45, 0.45),
+    0 0 42px rgba(255, 140, 20, 0.25);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#greeting-overlay.visible {
+  opacity: 1;
+}
+
+#greeting-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: #fff6c9;
+  animation: blink-cursor 0.85s steps(2, start) infinite;
+}
+
+#greeting-cursor.done {
+  opacity: 0;
+  animation: none;
+}
+
+@keyframes blink-cursor {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   FLOATING CONTROL PANEL
+   ========================================================= */
+
+.controls {
+  position: fixed;
+  bottom: clamp(14px, 3vh, 26px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+  max-width: calc(100vw - 24px);
+  flex-wrap: nowrap;
+}
+
+.controls.idle {
+  opacity: 0.42;
+}
+
+.controls:hover,
+.controls:focus-within {
+  opacity: 1;
+}
+
+.ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.ctrl-btn:hover {
+  background: var(--panel-hover);
+  color: var(--text-primary);
+}
+
+.ctrl-btn:focus-visible {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 2px;
+}
+
+.ctrl-btn.active {
+  color: var(--text-primary);
+  background: rgba(69, 224, 116, 0.14);
+  border-color: rgba(69, 224, 116, 0.38);
+  box-shadow: 0 0 12px rgba(69, 224, 116, 0.16);
+}
+
+.ctrl-btn#btn-lights.active {
+  background: rgba(255, 216, 92, 0.14);
+  border-color: rgba(255, 216, 92, 0.42);
+  color: #ffe999;
+  box-shadow: 0 0 12px rgba(255, 216, 92, 0.18);
+}
+
+.ctrl-icon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+.ctrl-slider {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ctrl-slider input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 78px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+  cursor: pointer;
+}
+
+.ctrl-slider input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(255, 216, 92, 0.7);
+  transition: transform 0.15s ease;
+}
+
+.ctrl-slider input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+
+.ctrl-slider input[type='range']::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(255, 216, 92, 0.7);
+}
+
+/* =========================================================
+   RESPONSIVE BREAKPOINTS (TABLET & MOBILE)
+   ========================================================= */
+
+@media (max-width: 780px) {
+  .controls {
+    gap: 5px;
+    padding: 7px 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 18px;
+  }
+
+  .ctrl-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+
+  .ctrl-slider input[type='range'] {
+    width: 64px;
+  }
+}
+
+@media (max-width: 480px) {
+  #greeting-overlay {
+    letter-spacing: 0.16em;
+    font-size: 0.95rem;
+  }
+
+  .ctrl-label {
+    display: none;
+  }
+
+  .ctrl-slider .ctrl-label {
+    display: inline;
+    font-size: 10px;
+  }
+
+  .ctrl-btn {
+    padding: 0 11px;
+  }
+}
